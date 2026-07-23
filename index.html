@@ -10,6 +10,7 @@
     html, body {
       height: 100%;
       margin: 0;
+      padding: 0;
     }
     body {
       font-family: 'Inter', Arial, sans-serif;
@@ -21,10 +22,10 @@
 
     /* LEFT BRAND PANEL */
     .brand {
-      flex: 0 0 34%;
+      flex: 0 0 28%;
       background: radial-gradient(circle at 20% 15%, #7c7ff2 0%, #4f46e5 55%, #4338ca 100%);
       color: white;
-      padding: 50px 40px;
+      padding: 40px 30px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -48,76 +49,76 @@
       bottom: -120px; left: -100px;
     }
     .brand .icon {
-      width: 60px; height: 60px; border-radius: 18px;
+      width: 50px; height: 50px; border-radius: 16px;
       background: rgba(255,255,255,0.16);
       display: flex; align-items: center; justify-content: center;
-      font-size: 28px;
+      font-size: 24px;
       backdrop-filter: blur(4px);
       position: relative; z-index: 1;
     }
     .brand h1 {
-      font-size: 30px;
+      font-size: 26px;
       font-weight: 700;
       line-height: 1.2;
-      margin: 24px 0 10px;
+      margin: 20px 0 8px;
       letter-spacing: -0.5px;
       position: relative; z-index: 1;
     }
     .brand p.sub {
-      font-size: 14.5px;
-      line-height: 1.6;
+      font-size: 13px;
+      line-height: 1.5;
       color: rgba(255,255,255,0.82);
       margin: 0;
-      max-width: 300px;
+      max-width: 280px;
       position: relative; z-index: 1;
     }
     .brand .meta {
       position: relative; z-index: 1;
-      font-size: 13px;
+      font-size: 12px;
       color: rgba(255,255,255,0.65);
       border-top: 1px solid rgba(255,255,255,0.18);
-      padding-top: 18px;
+      padding-top: 16px;
     }
     .brand .meta strong {
       display: block;
       color: white;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
     .stats {
       display: flex;
-      gap: 12px;
-      margin-bottom: 22px;
+      gap: 10px;
+      margin-bottom: 18px;
       position: relative; z-index: 1;
     }
     .stat {
       flex: 1;
       background: rgba(255,255,255,0.12);
       border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 14px;
-      padding: 12px 8px;
+      border-radius: 12px;
+      padding: 10px 6px;
       text-align: center;
     }
     .stat span {
       display: block;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
       color: white;
       line-height: 1;
     }
     .stat label {
       display: block;
-      margin: 6px 0 0;
-      font-size: 10px;
+      margin: 4px 0 0;
+      font-size: 9px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       color: rgba(255,255,255,0.7);
       font-weight: 600;
     }
     .shortcuts {
-      margin-top: 12px;
-      font-size: 11px;
+      margin-top: 10px;
+      font-size: 10px;
       color: rgba(255,255,255,0.55);
     }
 
@@ -126,83 +127,88 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      padding: 36px 44px;
+      padding: 24px 32px;
       overflow-y: auto;
+      min-width: 0; /* prevent overflow on small screens */
     }
 
     /* Tabs */
     .tabs {
       display: flex;
-      gap: 8px;
-      margin-bottom: 28px;
+      gap: 4px;
+      margin-bottom: 24px;
       border-bottom: 1.5px solid #e2e5ee;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; /* Firefox */
     }
+    .tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
-      padding: 12px 20px;
+      padding: 10px 16px;
       border: none;
       background: none;
       font-family: 'Inter', Arial, sans-serif;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       color: #8a8fa3;
       cursor: pointer;
       border-bottom: 2.5px solid transparent;
       margin-bottom: -1.5px;
       transition: color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
     }
     .tab-btn:hover { color: #4b5063; }
     .tab-btn.active { color: #4f46e5; border-color: #4f46e5; }
 
-    .view { display: none; max-width: 720px; }
+    .view { display: none; width: 100%; }
     .view.active { display: block; }
 
     label {
       display: block;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 600;
       color: #5b6072;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      margin-bottom: 10px;
-      margin-top: 26px;
+      margin-bottom: 8px;
+      margin-top: 20px;
     }
     label:first-of-type { margin-top: 0; }
     textarea, select, input {
       width: 100%;
-      padding: 16px 16px;
-      font-size: 16px;
+      padding: 14px 14px;
+      font-size: 15px;
       font-family: 'Inter', Arial, sans-serif;
       border: 1.5px solid #e2e5ee;
-      border-radius: 14px;
+      border-radius: 12px;
       background: #ffffff;
       color: #1f2430;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
       outline: none;
     }
     textarea {
-      height: 150px;
+      height: 130px;
       resize: vertical;
-      line-height: 1.55;
+      line-height: 1.5;
     }
     textarea:focus, select:focus, input:focus {
       border-color: #6366f1;
       box-shadow: 0 0 0 4px rgba(99,102,241,0.12);
     }
-    textarea::placeholder { color: #b3b7c6; }
     .status-options {
       display: flex;
-      gap: 12px;
+      gap: 10px;
     }
     .status-options button {
       flex: 1;
-      padding: 18px 8px;
+      padding: 14px 6px;
       border: 1.5px solid #e2e5ee;
-      border-radius: 14px;
+      border-radius: 12px;
       background: #ffffff;
       color: #4b5063;
       cursor: pointer;
-      font-size: 14.5px;
+      font-size: 13px;
       font-weight: 600;
       font-family: 'Inter', Arial, sans-serif;
       transition: all 0.15s ease;
@@ -213,16 +219,15 @@
     .status-options button.selected.out     { background: #ecfdf5; color: #047857; border-color: #6ee7b7; }
     #step2 { display: none; }
     #saveBtn {
-      margin-top: 34px;
+      margin-top: 28px;
       width: 100%;
-      padding: 18px;
+      padding: 16px;
       background: linear-gradient(135deg, #6366f1, #4f46e5);
       color: white;
       border: none;
-      border-radius: 14px;
-      font-size: 16.5px;
+      border-radius: 12px;
+      font-size: 15px;
       font-weight: 600;
-      font-family: 'Inter', Arial, sans-serif;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(79,70,229,0.28);
       transition: transform 0.1s ease, box-shadow 0.15s ease, opacity 0.15s ease;
@@ -231,14 +236,14 @@
     #saveBtn:disabled { background: #d3d5e0; box-shadow: none; cursor: not-allowed; }
     #undoBtn {
       display: none;
-      margin-top: 12px;
+      margin-top: 10px;
       width: 100%;
-      padding: 12px;
+      padding: 10px;
       background: #fff5f5;
       color: #c53030;
       border: 1.5px solid #fed7d7;
-      border-radius: 12px;
-      font-size: 14px;
+      border-radius: 10px;
+      font-size: 13px;
       font-weight: 600;
       font-family: 'Inter', Arial, sans-serif;
       cursor: pointer;
@@ -247,31 +252,34 @@
     #undoBtn:hover:not(:disabled) { background: #ffe8e8; }
     #undoBtn:disabled { opacity: 0.5; cursor: not-allowed; }
     #msg {
-      margin-top: 16px;
-      font-size: 13.5px;
+      margin-top: 14px;
+      font-size: 13px;
       color: #6b7085;
       text-align: center;
       min-height: 16px;
     }
 
-    /* Resolve / Edit tabs specifics */
+    /* Resolve / Edit tabs */
     .toolbar {
       display: flex;
-      gap: 12px;
+      gap: 8px;
       align-items: center;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
-    .toolbar label { margin: 0; }
-    .toolbar select { width: auto; padding: 10px 14px; font-size: 14.5px; }
-    .toolbar input { width: auto; padding: 10px 14px; font-size: 14.5px; }
+    .toolbar label { margin: 0; font-size: 11px; }
+    .toolbar select, .toolbar input {
+      width: auto;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
     #refreshBtn, #editRefreshBtn {
-      padding: 10px 16px;
+      padding: 8px 14px;
       border: 1.5px solid #e2e5ee;
       border-radius: 10px;
       background: #fff;
       cursor: pointer;
-      font-size: 13.5px;
+      font-size: 12px;
       font-weight: 600;
       color: #4b5063;
       font-family: 'Inter', Arial, sans-serif;
@@ -282,27 +290,28 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: 300px;
+      max-height: 420px;
       overflow-y: auto;
       padding-right: 4px;
+      width: 100%;
     }
     .item {
       border: 1.5px solid #e2e5ee;
       border-radius: 14px;
-      padding: 13px 15px;
+      padding: 12px 14px;
       background: #fff;
       cursor: pointer;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
     .item:hover { border-color: #c7cbe0; }
     .item.selected { border-color: #6366f1; background: #eef0ff; }
-    .item .text { font-size: 14.5px; line-height: 1.45; margin-bottom: 6px; }
-    .item .meta { font-size: 12px; color: #6b7085; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .item .text { font-size: 14px; line-height: 1.4; margin-bottom: 5px; }
+    .item .meta { font-size: 11px; color: #6b7085; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .badge {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.4px;
@@ -310,21 +319,21 @@
     .badge.pending { background: #fff7ed; color: #c2410c; }
     .badge.assign { background: #eff6ff; color: #1d4ed8; }
     .badge.resolved { background: #ecfdf5; color: #047857; }
-    .empty { color: #6b7085; font-size: 14px; padding: 24px 0; text-align: center; }
-    .resolve-panel { display: none; margin-top: 22px; padding-top: 20px; border-top: 1px solid #e2e5ee; }
+    .empty { color: #6b7085; font-size: 13px; padding: 20px 0; text-align: center; }
+    .resolve-panel { display: none; margin-top: 18px; padding-top: 18px; border-top: 1px solid #e2e5ee; }
     #resolveBtn, #editSaveBtn, #undoResolveBtn, #undoEditBtn {
-      margin-top: 18px;
-      padding: 14px 26px;
+      margin-top: 14px;
+      padding: 12px 22px;
       background: linear-gradient(135deg, #10b981, #059669);
       color: white;
       border: none;
-      border-radius: 12px;
-      font-size: 15px;
+      border-radius: 10px;
+      font-size: 14px;
       font-weight: 600;
       font-family: 'Inter', Arial, sans-serif;
       cursor: pointer;
       box-shadow: 0 8px 18px rgba(5,150,105,0.25);
-      margin-right: 10px;
+      margin-right: 8px;
     }
     #resolveBtn:disabled, #editSaveBtn:disabled { background: #d3d5e0; box-shadow: none; cursor: not-allowed; }
     .btn-secondary {
@@ -339,43 +348,83 @@
       border: 4px solid #e2e5ee;
       border-top: 4px solid #4f46e5;
       border-radius: 50%;
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       animation: spin 1s linear infinite;
       margin: 20px auto;
     }
     @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-    /* Dashboard chart container */
+    /* Dashboard charts */
     .chart-container {
       background: white;
       border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 30px;
+      padding: 16px;
+      margin-bottom: 24px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     }
+    .chart-container canvas { max-height: 250px; }
 
     /* Admin panel */
     .admin-panel {
       background: #fafafa;
       border: 1px solid #e2e5ee;
       border-radius: 14px;
-      padding: 20px;
-      margin-top: 20px;
+      padding: 18px;
+      margin-top: 16px;
     }
-    .admin-panel textarea {
-      height: 120px;
+    .admin-panel textarea { height: 100px; }
+    #saveNamesBtn { margin-top: 10px; }
+    #adminMsg { margin-top: 10px; color: #6b7085; }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      .brand {
+        flex: 0 0 auto;
+        padding: 20px 18px;
+        border-radius: 0;
+        background: radial-gradient(circle at 20% 15%, #7c7ff2 0%, #4f46e5 55%, #4338ca 100%);
+      }
+      .brand .icon { width: 40px; height: 40px; font-size: 20px; }
+      .brand h1 { font-size: 20px; margin: 12px 0 4px; }
+      .brand p.sub { font-size: 12px; max-width: 100%; }
+      .brand .meta { padding-top: 12px; font-size: 11px; }
+      .stats { gap: 6px; }
+      .stat { padding: 6px 4px; }
+      .stat span { font-size: 18px; }
+      .stat label { font-size: 8px; }
+      .form-panel { padding: 16px; }
+      .tabs { gap: 2px; }
+      .tab-btn { font-size: 12px; padding: 8px 12px; }
+      .status-options button { font-size: 12px; padding: 12px 4px; }
+      textarea, select, input { font-size: 14px; padding: 12px; }
+      .toolbar select, .toolbar input { font-size: 12px; padding: 6px 8px; }
+      .toolbar { gap: 6px; }
+      .list { max-height: 320px; }
+      .item .text { font-size: 13px; }
+      .item .meta { font-size: 10px; }
+      .chart-container canvas { max-height: 180px; }
+      #resolveBtn, #editSaveBtn, .btn-secondary { font-size: 13px; padding: 10px 16px; }
+      .shortcuts { display: none; } /* hide shortcuts on small screens */
     }
-    #saveNamesBtn {
-      margin-top: 12px;
-    }
-    #adminMsg {
-      margin-top: 10px;
-      color: #6b7085;
+
+    @media (max-width: 480px) {
+      .brand { padding: 14px 12px; }
+      .brand h1 { font-size: 18px; }
+      .stat span { font-size: 16px; }
+      .form-panel { padding: 12px; }
+      .tab-btn { font-size: 11px; padding: 6px 10px; }
+      .status-options { flex-direction: column; }
+      .status-options button { width: 100%; }
+      textarea, select, input { font-size: 13px; padding: 10px; }
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .toolbar select, .toolbar input { width: 100%; }
     }
   </style>
 </head>
 <body>
+  <!-- BRAND PANEL -->
   <div class="brand">
     <div>
       <div class="icon">🏥</div>
@@ -394,6 +443,7 @@
     </div>
   </div>
 
+  <!-- FORM PANEL -->
   <div class="form-panel">
     <div class="tabs">
       <button type="button" class="tab-btn active" data-tab="new">New Query</button>
@@ -403,80 +453,72 @@
       <button type="button" class="tab-btn" id="adminTabBtn" data-tab="admin" style="display:none;">Admin</button>
     </div>
 
-    <!-- ============ NEW QUERY TAB ============ -->
+    <!-- ===== NEW QUERY ===== -->
     <div id="view-new" class="view active">
       <div id="step1">
         <label for="queryText">Query</label>
         <textarea id="queryText" placeholder="Describe the query..."></textarea>
-
         <label>Status</label>
         <div class="status-options">
           <button type="button" class="pending" data-value="pending">🕓 Pending</button>
-          <button type="button" class="assign" data-value="assign">🛠️ Assign to Dev</button>
+          <button type="button" class="assign" data-value="assign">🛠️ Assign</button>
           <button type="button" class="out" data-value="out">✅ Query Out</button>
         </div>
       </div>
-
       <div id="step2">
         <label for="nameSelect">Who did this?</label>
         <select id="nameSelect"></select>
       </div>
-
       <button id="saveBtn" disabled>Save Entry</button>
       <button id="undoBtn" type="button">↩ Undo last entry</button>
       <div id="msg"></div>
     </div>
 
-    <!-- ============ RESOLVE TAB ============ -->
+    <!-- ===== RESOLVE ===== -->
     <div id="view-resolve" class="view">
       <div class="toolbar">
         <label for="sheetSelect">Tab</label>
         <select id="sheetSelect"></select>
         <label for="resolveDateSelect">Date</label>
-        <select id="resolveDateSelect"><option value="">All dates</option></select>
+        <select id="resolveDateSelect"><option value="">All</option></select>
         <label for="resolveNameFilter">Resolved by</label>
         <select id="resolveNameFilter"><option value="">All</option></select>
         <button id="refreshBtn" type="button">↻ Refresh</button>
       </div>
-
       <div id="resolveListContainer">
         <div id="resolveList" class="list"></div>
       </div>
-
       <div id="resolvePanel" class="resolve-panel">
         <label for="resolveNameSelect">Resolved by</label>
         <select id="resolveNameSelect"></select>
         <div>
           <button id="resolveBtn">Mark as Query Out</button>
-          <button id="undoResolveBtn" class="btn-secondary" disabled>↩ Undo resolve</button>
+          <button id="undoResolveBtn" class="btn-secondary" disabled>↩ Undo</button>
         </div>
         <div id="resolveMsg"></div>
       </div>
     </div>
 
-    <!-- ============ EDIT TAB ============ -->
+    <!-- ===== EDIT ===== -->
     <div id="view-edit" class="view">
       <div class="toolbar">
         <label for="editSheetSelect">Tab</label>
         <select id="editSheetSelect"></select>
         <label for="editDateSelect">Date</label>
-        <select id="editDateSelect"><option value="">All dates</option></select>
+        <select id="editDateSelect"><option value="">All</option></select>
         <label for="editNameFilter">Resolved by</label>
         <select id="editNameFilter"><option value="">All</option></select>
         <button id="editRefreshBtn" type="button">↻ Refresh</button>
       </div>
-
       <label for="editSearch" style="margin-top:0;">Search</label>
-      <input type="text" id="editSearch" placeholder="Type to filter queries...">
-
+      <input type="text" id="editSearch" placeholder="Filter by text...">
       <div id="editListContainer">
         <div id="editList" class="list"></div>
-        <button id="loadMoreBtn" style="display:none; margin-top:12px; padding:10px; width:100%; background:#f0f2f5; border:1px solid #e2e5ee; border-radius:10px; cursor:pointer;">Load More</button>
+        <button id="loadMoreBtn" style="display:none; margin-top:10px; padding:8px; width:100%; background:#f0f2f5; border:1px solid #e2e5ee; border-radius:8px; cursor:pointer;">Load More</button>
       </div>
-
       <div id="editPanel" class="resolve-panel">
         <label for="editText">Query text <span style="font-weight:400; text-transform:none; color:#9aa0b3;">(date &amp; time unchanged)</span></label>
-        <textarea id="editText" style="height:120px;"></textarea>
+        <textarea id="editText" style="height:100px;"></textarea>
         <label for="editStatus">Status</label>
         <select id="editStatus">
           <option value="pending">Pending</option>
@@ -485,13 +527,13 @@
         </select>
         <div>
           <button id="editSaveBtn" disabled>Save Changes</button>
-          <button id="undoEditBtn" class="btn-secondary" disabled>↩ Undo edit</button>
+          <button id="undoEditBtn" class="btn-secondary" disabled>↩ Undo</button>
         </div>
         <div id="editMsg"></div>
       </div>
     </div>
 
-    <!-- ============ DASHBOARD TAB ============ -->
+    <!-- ===== DASHBOARD ===== -->
     <div id="view-dashboard" class="view">
       <div class="toolbar">
         <label for="dashSheetSelect">Tab</label>
@@ -504,12 +546,12 @@
           <h3>Queries per Day</h3>
           <canvas id="dailyChart"></canvas>
         </div>
-        <div class="chart-container" style="display:flex; gap:20px; flex-wrap:wrap;">
-          <div style="flex:1; min-width:200px;">
+        <div class="chart-container" style="display:flex; gap:16px; flex-wrap:wrap;">
+          <div style="flex:1; min-width:160px;">
             <h3>Status Distribution</h3>
             <canvas id="statusChart"></canvas>
           </div>
-          <div style="flex:1; min-width:200px;">
+          <div style="flex:1; min-width:160px;">
             <h3>Totals</h3>
             <p><strong>Pending:</strong> <span id="dashPending">0</span></p>
             <p><strong>Assigned:</strong> <span id="dashAssigned">0</span></p>
@@ -519,7 +561,7 @@
       </div>
     </div>
 
-    <!-- ============ ADMIN TAB ============ -->
+    <!-- ===== ADMIN ===== -->
     <div id="view-admin" class="view">
       <h2>Manage Names</h2>
       <p>Edit the list of names (one per line). These will be stored in a "Config" sheet.</p>
@@ -532,9 +574,10 @@
     </div>
   </div>
 
+  <!-- ======== JAVASCRIPT ======== -->
   <script>
     /* ---------- API communication ---------- */
-    var API_BASE = 'https://script.google.com/macros/s/AKfycbxeyuw-kIlFOXpyWaDWI7BpEdp_JDCpzRv3pXWLhWt6hi9nPFPV6Em31CCLcHJyxLPMSA/exec';  // <<-- UPDATE THIS
+    var API_BASE = 'https://script.google.com/macros/s/AKfycbxeyuw-kIlFOXpyWaDWI7BpEdp_JDCpzRv3pXWLhWt6hi9nPFPV6Em31CCLcHJyxLPMSA/exec';  // UPDATE THIS
     var cachedNames = null;
     var cachedSheetNames = null;
 
@@ -627,11 +670,9 @@
     document.getElementById('todayLabel').textContent =
       new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
-    // Show admin tab only to owner (check by session – we'll just show it if user is owner)
-    // The backend will enforce owner checks; we'll show the tab always but backend denies if not owner.
     document.getElementById('adminTabBtn').style.display = 'block';
 
-    /* ================= NEW QUERY TAB ================= */
+    /* ================= NEW QUERY ================= */
     var selectedStatus = null;
     var lastSavedRow = null;
 
@@ -658,7 +699,6 @@
       }
     }
 
-    // Initial loads
     loadCache();
 
     callApi('getTodayStats', {}, function(stats) { updateStats(stats); }, function(e) { console.warn(e); });
@@ -668,7 +708,6 @@
       else { label.innerHTML = '⚠ No tab found for "' + info.name + '" — create it.'; label.style.color = '#fecaca'; }
     }, function(e) { console.warn(e); });
 
-    // Auto-refresh stats every 10 seconds
     setInterval(function() {
       callApi('getTodayStats', {}, function(stats) { updateStats(stats); }, function() {});
     }, 10000);
@@ -741,11 +780,11 @@
       document.getElementById('queryText').focus();
     }
 
-    /* ================= RESOLVE TAB ================= */
+    /* ================= RESOLVE ================= */
     var resolveLoadedOnce = false;
     var selectedResolveRow = null;
     var currentResolveSheet = null;
-    var resolveUndoData = null; // for undo resolve
+    var resolveUndoData = null;
 
     function initResolveTab() {
       resolveLoadedOnce = true;
@@ -754,10 +793,7 @@
         populateSheetDropdowns(cachedSheetNames);
         currentResolveSheet = sheetSel.value;
       }
-      if (cachedNames) {
-        populateNameDropdowns(cachedNames);
-      }
-      // If no data yet, use callApi as fallback
+      if (cachedNames) populateNameDropdowns(cachedNames);
       if (!cachedSheetNames) {
         callApi('getAllSheetNames', {}, function(sheets) {
           cachedSheetNames = sheets;
@@ -797,7 +833,7 @@
       var sel = document.getElementById('resolveDateSelect');
       callApi('getDatesForSheet', { sheetName: currentResolveSheet }, function(dates) {
         var current = sel.value;
-        sel.innerHTML = '<option value="">All dates</option>';
+        sel.innerHTML = '<option value="">All</option>';
         dates.forEach(function(d) {
           var opt = document.createElement('option');
           opt.value = d; opt.textContent = d;
@@ -852,7 +888,6 @@
           document.querySelectorAll('#resolveList .item').forEach(function(i) { i.classList.remove('selected'); });
           el.classList.add('selected');
           selectedResolveRow = item.row;
-          // store original data for undo
           resolveUndoData = { row: item.row, pending: item.status === 'Pending' ? item.text : '', assign: item.status === 'Assign to Dev' ? item.text : '' };
           document.getElementById('resolvePanel').style.display = 'block';
           checkResolveReady();
@@ -903,7 +938,7 @@
         rowNumber: resolveUndoData.row,
         pending: resolveUndoData.pending,
         assign: resolveUndoData.assign,
-        out: '' // clear out
+        out: ''
       }, function(result) {
         document.getElementById('resolveMsg').textContent = '✅ Undo successful.';
         resolveUndoData = null;
@@ -916,14 +951,13 @@
       });
     });
 
-    /* ================= EDIT TAB ================= */
+    /* ================= EDIT ================= */
     var editLoadedOnce = false;
     var editSelectedRow = null;
     var editCurrentSheet = null;
     var editOffset = 0;
     var editLimit = 20;
     var editHasMore = false;
-    var editTotalLoaded = 0;
     var editAllItems = [];
     var editUndoData = null;
 
@@ -934,9 +968,7 @@
         populateSheetDropdowns(cachedSheetNames);
         editCurrentSheet = sheetSel.value;
       }
-      if (cachedNames) {
-        populateNameDropdowns(cachedNames);
-      }
+      if (cachedNames) populateNameDropdowns(cachedNames);
       if (!cachedSheetNames) {
         callApi('getAllSheetNames', {}, function(sheets) {
           cachedSheetNames = sheets;
@@ -978,7 +1010,7 @@
       var sel = document.getElementById('editDateSelect');
       callApi('getDatesForSheet', { sheetName: editCurrentSheet }, function(dates) {
         var current = sel.value;
-        sel.innerHTML = '<option value="">All dates</option>';
+        sel.innerHTML = '<option value="">All</option>';
         dates.forEach(function(d) {
           var opt = document.createElement('option');
           opt.value = d; opt.textContent = d;
@@ -992,7 +1024,6 @@
       if (reset) {
         editOffset = 0;
         editAllItems = [];
-        editTotalLoaded = 0;
         document.getElementById('editList').innerHTML = '';
         document.getElementById('loadMoreBtn').style.display = 'none';
       }
@@ -1001,7 +1032,6 @@
       if (reset) {
         list.innerHTML = '<div class="spinner"></div>';
       } else {
-        // show spinner at bottom
         var spinner = document.createElement('div');
         spinner.className = 'spinner';
         spinner.id = 'editLoadMoreSpinner';
@@ -1026,7 +1056,6 @@
         if (reset) list.innerHTML = '';
         var items = result.items || [];
         editHasMore = result.hasMore || false;
-        editTotalLoaded += items.length;
         editAllItems = editAllItems.concat(items);
         if (reset && !items.length) {
           list.innerHTML = '<div class="empty">No matching queries.</div>';
@@ -1044,7 +1073,6 @@
         var spinnerEl = document.getElementById('editLoadMoreSpinner');
         if (spinnerEl) spinnerEl.remove();
         if (reset) list.innerHTML = '<div class="empty">Error: ' + error.message + '</div>';
-        else { /* show error in message */ }
       });
     }
 
@@ -1071,7 +1099,6 @@
           editSelectedRow = item.row;
           document.getElementById('editText').value = item.text;
           document.getElementById('editStatus').value = item.status === 'Pending' ? 'pending' : (item.status === 'Assign to Dev' ? 'assign' : 'out');
-          // store original for undo
           editUndoData = { row: item.row, text: item.text, status: item.status };
           document.getElementById('editPanel').style.display = 'block';
           document.getElementById('undoEditBtn').disabled = true;
@@ -1104,13 +1131,11 @@
       document.getElementById('editSaveBtn').disabled = true;
       document.getElementById('editMsg').textContent = 'Saving...';
 
-      // First update text
       callApi('updateQueryText', {
         sheetName: editCurrentSheet,
         rowNumber: editSelectedRow,
         newText: text
       }, function(result) {
-        // Then update status
         callApi('updateQueryStatus', {
           sheetName: editCurrentSheet,
           rowNumber: editSelectedRow,
@@ -1120,11 +1145,11 @@
           document.getElementById('undoEditBtn').disabled = false;
           loadEditQueries(true);
         }, function(error) {
-          document.getElementById('editMsg').textContent = 'Status update error: ' + error.message;
+          document.getElementById('editMsg').textContent = 'Status error: ' + error.message;
           document.getElementById('editSaveBtn').disabled = false;
         });
       }, function(error) {
-        document.getElementById('editMsg').textContent = 'Text update error: ' + error.message;
+        document.getElementById('editMsg').textContent = 'Text error: ' + error.message;
         document.getElementById('editSaveBtn').disabled = false;
       });
     });
@@ -1133,13 +1158,12 @@
       if (!editUndoData) return;
       document.getElementById('undoEditBtn').disabled = true;
       document.getElementById('editMsg').textContent = 'Undoing edit...';
-      // Restore original text and status
+      var oldStatus = editUndoData.status === 'Pending' ? 'pending' : (editUndoData.status === 'Assign to Dev' ? 'assign' : 'out');
       callApi('updateQueryText', {
         sheetName: editCurrentSheet,
         rowNumber: editUndoData.row,
         newText: editUndoData.text
       }, function(result) {
-        var oldStatus = editUndoData.status === 'Pending' ? 'pending' : (editUndoData.status === 'Assign to Dev' ? 'assign' : 'out');
         callApi('updateQueryStatus', {
           sheetName: editCurrentSheet,
           rowNumber: editUndoData.row,
@@ -1159,7 +1183,7 @@
       });
     });
 
-    /* ================= DASHBOARD TAB ================= */
+    /* ================= DASHBOARD ================= */
     var dashLoadedOnce = false;
     var dashChart1 = null;
     var dashChart2 = null;
@@ -1190,7 +1214,6 @@
       document.getElementById('dashContent').style.display = 'none';
 
       callApi('getDailyCounts', { sheetName: sheet }, function(dailyData) {
-        // Also get overall stats for that sheet
         callApi('getOverallStats', { sheetName: sheet }, function(overall) {
           document.getElementById('dashLoading').style.display = 'none';
           document.getElementById('dashContent').style.display = 'block';
@@ -1209,7 +1232,6 @@
       if (dashChart1) { dashChart1.destroy(); dashChart1 = null; }
       if (dashChart2) { dashChart2.destroy(); dashChart2 = null; }
 
-      // Daily bar chart
       var dates = dailyData.map(function(d) { return d.date; });
       var pending = dailyData.map(function(d) { return d.pending || 0; });
       var assign = dailyData.map(function(d) { return d.assign || 0; });
@@ -1232,7 +1254,6 @@
         }
       });
 
-      // Status pie chart
       var ctx2 = document.getElementById('statusChart').getContext('2d');
       dashChart2 = new Chart(ctx2, {
         type: 'pie',
@@ -1251,7 +1272,7 @@
       document.getElementById('dashResolved').textContent = overall.out || 0;
     }
 
-    /* ================= ADMIN TAB ================= */
+    /* ================= ADMIN ================= */
     function loadAdminPanel() {
       if (cachedNames) {
         document.getElementById('adminNames').value = cachedNames.join('\n');
